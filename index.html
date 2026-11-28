@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="iPhone Store — barcha original Apple iPhone modellari: iPhone 17 Pro Max, iPhone Air, iPhone 16 Pro va klassik modellar eng qulay narxlarda.">
+  <title>iPhone Store — Premium Apple Online Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="pageLoader" class="page-loader" aria-hidden="true">
+    <div class="loader-content">
+      <svg class="loader-apple-logo" viewBox="0 0 170 170" fill="currentColor" aria-hidden="true">
+        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.83-9.17-16.84-12.39-27.01-3.22-10.17-4.83-19.99-4.83-29.47 0-10.94 2.75-20.13 8.26-27.58 5.51-7.45 12.46-11.33 20.86-11.63 4.35 0 9.66 1.38 15.92 4.14 6.27 2.76 10.31 4.18 12.13 4.26 1.45 0 5.95-1.66 13.5-4.97 7.54-3.31 13.91-4.73 19.1-4.26 14.12 1.14 24.73 6.7 31.83 16.68-12.63 7.66-18.84 18.39-18.63 32.19.21 10.74 4.13 19.67 11.75 26.8 5.26 4.96 11.37 7.98 18.34 9.06-1.48 4.27-3.13 8.39-4.97 12.41zM119.22 31.01c0 8.39-3.07 16.22-9.21 23.48-7.41 8.65-16.37 13.64-26.1 12.87-.14-.98-.21-2.01-.21-3.1 0-8.05 3.49-16.67 9.73-23.72 3.1-3.56 7.05-6.52 11.83-8.88 4.78-2.36 9.31-3.66 13.59-3.91.24 1.11.37 2.19.37 3.26z"/>
+      </svg>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="iPhone Store Bosh sahifa">
+        <svg class="apple-logo" viewBox="0 0 170 170" fill="currentColor" aria-hidden="true">
+          <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.83-9.17-16.84-12.39-27.01-3.22-10.17-4.83-19.99-4.83-29.47 0-10.94 2.75-20.13 8.26-27.58 5.51-7.45 12.46-11.33 20.86-11.63 4.35 0 9.66 1.38 15.92 4.14 6.27 2.76 10.31 4.18 12.13 4.26 1.45 0 5.95-1.66 13.5-4.97 7.54-3.31 13.91-4.73 19.1-4.26 14.12 1.14 24.73 6.7 31.83 16.68-12.63 7.66-18.84 18.39-18.63 32.19.21 10.74 4.13 19.67 11.75 26.8 5.26 4.96 11.37 7.98 18.34 9.06-1.48 4.27-3.13 8.39-4.97 12.41zM119.22 31.01c0 8.39-3.07 16.22-9.21 23.48-7.41 8.65-16.37 13.64-26.1 12.87-.14-.98-.21-2.01-.21-3.1 0-8.05 3.49-16.67 9.73-23.72 3.1-3.56 7.05-6.52 11.83-8.88 4.78-2.36 9.31-3.66 13.59-3.91.24 1.11.37 2.19.37 3.26z"/>
+        </svg>
+        <span class="brand-name">iPhone Store</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Asosiy navigatsiya">
+        <a href="#hero" class="nav-link active">Bosh sahifa</a>
+        <a href="#products" class="nav-link">Telefonlar</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#contact" class="nav-link">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-btn cart-trigger" id="openCartBtn" aria-label="Savatchani ochish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+          <span class="nav-btn-text">Savatcha</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button type="button" class="nav-btn auth-trigger" id="openAuthBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="authBtnLabel">Ro‘yxatdan o‘tish</span>
+        </button>
+
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#hero" class="mobile-link">Bosh sahifa</a>
+      <a href="#products" class="mobile-link">Telefonlar</a>
+      <a href="#bestsellers" class="mobile-link">Eng ko‘p sotilganlar</a>
+      <a href="#new-arrivals" class="mobile-link">Yangi modellar</a>
+      <a href="#about" class="mobile-link">Biz haqimizda</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <a href="#contact" class="mobile-link">Aloqa</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="hero-eyebrow">Apple Flagship Collection 2026</span>
+          <h1 class="hero-title">Discover the New iPhone</h1>
+          <p class="hero-subtitle">Experience Innovation. Experience Apple.</p>
+          <p class="hero-desc">
+            iPhone 17 Pro Max va iPhone Air’dan tortib afsonaviy klassik modellargacha — barcha 40 ta original Apple iPhone modeli bir joyda, rasmiy kafolat va tezkor yetkazib berish bilan.
+          </p>
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary btn-lg">
+              <span>Shop Now</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#new-arrivals" class="btn btn-outline-light btn-lg">Explore More</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>40+</strong>
+              <span>Original modellar</span>
+            </div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Rasmiy kafolat</span>
+            </div>
+            <div class="metric-item">
+              <strong>24 soat</strong>
+              <span>Tezkor yetkazish</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-showcase-card">
+            <img
+              src="https://www.apple.com/newsroom/images/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/article/Apple-iPhone-Air-hero-250909_big.jpg.large_2x.jpg"
+              alt="Yangi avlod iPhone flagman dizayni"
+              class="hero-main-img"
+              data-fallback="Apple iPhone Flagship"
+            >
+            <div class="hero-floating-badge">
+              <span class="badge-dot"></span>
+              <div>
+                <small>Yangi avlod</small>
+                <strong>iPhone 17 Pro Max &amp; Air</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section id="new-arrivals" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Yangi kelganlar</span>
+          <h2 class="section-title">Yangi kelgan iPhone modellari</h2>
+          <p class="section-subtitle">Eng so‘nggi avlod Pro chipi, titanium korpus va sun’iy intellekt imkoniyatlari bilan tanishing.</p>
+        </div>
+        <div class="featured-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section id="bestsellers" class="section section-surface">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Mijozlar tanlovi</span>
+          <h2 class="section-title">Eng ko‘p sotilgan telefonlar</h2>
+          <p class="section-subtitle">Foydalanuvchilar orasida eng yuqori reyting va talabga ega iPhone modellari.</p>
+        </div>
+        <div class="featured-grid" id="bestsellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Catalog Section (40 Models + Search & Filters) -->
+    <section id="products" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">To‘liq katalog</span>
+          <h2 class="section-title">Barcha iPhone modellari</h2>
+          <p class="section-subtitle">iPhone 6s dan iPhone 17 Pro Max gacha — o‘zingizga mos xotira, rang va avlodni tanlang.</p>
+        </div>
+
+        <!-- Search and Filter Controls -->
+        <div class="catalog-controls reveal">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Model nomini qidiring (masalan: iPhone 16 Pro, Air, SE)..."
+              aria-label="Telefonlarni nomi bo‘yicha qidirish"
+            >
+            <button type="button" id="clearSearchBtn" class="clear-search" aria-label="Qidiruvni tozalash" hidden>&times;</button>
+          </div>
+
+          <div class="filters-row">
+            <div class="filter-group">
+              <label for="generationFilter">Avlod / Toifa</label>
+              <select id="generationFilter">
+                <option value="all">Barcha modellar</option>
+                <option value="new">Yangi modellar (2023–2025)</option>
+                <option value="mid">O‘rta avlod (2020–2022)</option>
+                <option value="classic">Klassik modellar (2015–2019)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="storageFilter">Xotira hajmi</label>
+              <select id="storageFilter">
+                <option value="all">Barcha xotiralar</option>
+                <option value="64GB">64GB</option>
+                <option value="128GB">128GB</option>
+                <option value="256GB">256GB</option>
+                <option value="512GB">512GB</option>
+                <option value="1TB">1TB</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="colorFilter">Rang</label>
+              <select id="colorFilter">
+                <option value="all">Barcha ranglar</option>
+                <option value="Qora">Qora / Space Black</option>
+                <option value="Oq">Oq / Kumush (Silver)</option>
+                <option value="Titanium">Titanium / Oltin</option>
+                <option value="Ko‘k">Ko‘k (Blue)</option>
+                <option value="Yashil">Yashil (Green)</option>
+                <option value="Pushti">Pushti / Qizil</option>
+                <option value="Binafsha">Binafsha / Sariq</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sortSelect">Saralash</label>
+              <select id="sortSelect">
+                <option value="featured">Tavsiya etilgan</option>
+                <option value="newest">Avval yangi modellar</option>
+                <option value="price-asc">Narx: arzondan qimmatga</option>
+                <option value="price-desc">Narx: qimmatdan arzonga</option>
+                <option value="name-asc">Nomi: A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="catalog-meta">
+            <span id="resultsCount">40 ta model ko‘rsatilmoqda</span>
+            <button type="button" id="resetFiltersBtn" class="btn-link" hidden>Filtrlarni tozalash</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <h3>Mos iPhone modeli topilmadi</h3>
+          <p>Qidiruv so‘zini yoki tanlangan filtrlarni o‘zgartirib ko‘ring.</p>
+          <button type="button" id="emptyResetBtn" class="btn btn-primary">Barcha modellarni ko‘rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Apple Section -->
+    <section id="about" class="section section-dark">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <img
+            src="https://www.apple.com/newsroom/images/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-hero-240909_inline.jpg.large_2x.jpg"
+            alt="Apple iPhone Pro titanium dizayni"
+            class="about-img"
+            data-fallback="Apple Innovation"
+          >
+        </div>
+        <div class="about-content reveal">
+          <span class="section-tag tag-dark">Apple haqida</span>
+          <h2 class="section-title text-light">Innovatsiya, aniqlik va mukammal ekotizim</h2>
+          <p class="about-text">
+            Apple 2007-yilda ilk iPhone’ni taqdim etganidan beri mobil texnologiyalar olamini tubdan o‘zgartirib kelmoqda. Har bir yangi avlod — bu aerokosmik darajadagi titanium va alyuminiy materiallar, Apple Silicon protsessorlari hamda iOS xavfsizlik tizimining uyg‘unligidir.
+          </p>
+          <p class="about-text">
+            <strong>iPhone Store</strong> — faqat original, rasmiy tekshiruvdan o‘tgan va barcha avlodlardagi iPhone smartfonlarini mijozlarga qulay shartlarda taqdim etuvchi zamonaviy onlayn do‘kon.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-box">
+              <strong>A-Series &amp; Pro Chips</strong>
+              <span>Yuqori unumdorlik va energiya tejamkorligi</span>
+            </div>
+            <div class="highlight-box">
+              <strong>Pro Camera System</strong>
+              <span>Kinematografik 4K video va tungi suratga olish</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="section section-surface">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Afzalliklar</span>
+          <h2 class="section-title">Nima uchun bizni tanlash kerak?</h2>
+          <p class="section-subtitle">Har bir xarid siz uchun xavfsiz, shaffof va qulay bo‘lishini ta’minlaymiz.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>100% Original Mahsulotlar</h3>
+            <p>Barcha qurilmalar Apple seriya raqami bo‘yicha tekshiriladi va muhrlangan holda yetkaziladi.</p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Tezkor Yetkazib Berish</h3>
+            <p>Toshkent bo‘ylab 2 soat ichida, barcha viloyatlarga esa 24 soat ichida bepul yetkazamiz.</p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>1 Yillik Rasmiy Kafolat</h3>
+            <p>Har bir yangi va sertifikatlangan iPhone uchun to‘liq servis va texnik qo‘llab-quvvatlash.</p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12V8H6a2 2 0 01-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 000 4h4v-4h-4z"/></svg>
+            </div>
+            <h3>Qulay Narx va Trade-In</h3>
+            <p>Eski iPhone telefoningizni topshirib, yangi modelni maxsus chegirma bilan xarid qiling.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section section-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Sharhlar</span>
+          <h2 class="section-title">Mijozlar fikrlari</h2>
+          <p class="section-subtitle">Minglab mamnun xaridorlarimizning iPhone Store haqidagi samimiy taassurotlari.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 yulduz">★★★★★</div>
+            <p class="testimonial-text">
+              “iPhone 16 Pro Max’ni buyurtma qildim, 2 soatga qolmay kuryer olib keldi. Qutisi muhrlangan, Apple saytidan tekshirganimda hammasi 100% original chiqdi!”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">AK</div>
+              <div>
+                <strong>Azizbek Karimov</strong>
+                <span>iPhone 16 Pro Max xaridori</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 yulduz">★★★★★</div>
+            <p class="testimonial-text">
+              “Sayt juda qulay ekan, xotira va rang bo‘yicha tezda o‘zimga yoqqan iPhone 15 modelini topdim. Narxlar ham boshqa joylarga qaraganda ancha hamyonbop.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">MR</div>
+              <div>
+                <strong>Madina Rustamova</strong>
+                <span>iPhone 15 xaridori</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 yulduz">★★★★★</div>
+            <p class="testimonial-text">
+              “Klassik ixcham telefon izlab yurgan edim, iPhone 13 mini topilganidan juda xursand bo‘ldim. Servis va muomala madaniyati a’lo darajada.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">JT</div>
+              <div>
+                <strong>Jasur Toshmatov</strong>
+                <span>iPhone 13 mini xaridori</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section section-surface">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <span class="section-tag">Ko‘p beriladigan savollar</span>
+          <h2 class="section-title">FAQ — Savol va javoblar</h2>
+          <p class="section-subtitle">Xarid jarayoni, kafolat va yetkazib berish bo‘yicha eng muhim ma’lumotlar.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item active">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Barcha iPhone modellari haqiqatan ham originalmi?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Ha, barcha smartfonlar Apple rasmiy ta’minot tarmoqlaridan keltiriladi. Xarid paytida IMEI va Serial Number orqali checkcoverage.apple.com saytida tekshirib olishingiz mumkin.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Yetkazib berish qancha vaqt oladi va narxi qancha?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Toshkent shahri bo‘ylab yetkazib berish 2 soat ichida bepul amalga oshiriladi. O‘zbekistonning barcha viloyatlariga esa ishonchli kuryerlik xizmati orqali 24 soat ichida yetkaziladi.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Eski modellar (iPhone 11, 12, X, SE) yangi holatdami?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yangi avlodlar muhrlangan (Sealed) holatda, klassik modellar esa Apple Certified yoki ideal holatda to‘liq diagnostikadan o‘tkazilgan holda 1 yillik do‘kon kafolati bilan taqdim etiladi.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>To‘lovni qanday usullarda amalga oshirish mumkin?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Mahsulot qo‘lingizga yetib borganidan so‘ng naqd pul, bank kartasi (Uzcard, Humo, Visa, Mastercard) yoki bo‘lib to‘lash (nasiya) orqali to‘lov qilishingiz mumkin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-light">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-tag">Bog‘lanish</span>
+          <h2 class="section-title">Savollaringiz bormi? Biz bilan bog‘laning</h2>
+          <p class="contact-desc">
+            Sizga mos iPhone modelini tanlashda yordam kerakmi? Mutaxassislarimiz har kuni 09:00 dan 22:00 gacha xizmatingizda.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <strong>Telefon</strong>
+              <a href="tel:+998901234567">+998 (90) 123-45-67</a>
+            </div>
+            <div class="contact-card">
+              <strong>Email</strong>
+              <a href="mailto:support@iphonestore.uz">support@iphonestore.uz</a>
+            </div>
+            <div class="contact-card">
+              <strong>Manzil</strong>
+              <span>Toshkent sh., Amir Temur shoh ko‘chasi, 108</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form reveal" novalidate>
+          <h3>Xabar yuborish</h3>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contactName">Ismingiz</label>
+              <input type="text" id="contactName" placeholder="Masalan: Sardor" required>
+            </div>
+            <div class="form-field">
+              <label for="contactEmail">Email manzilingiz</label>
+              <input type="email" id="contactEmail" placeholder="sardor@example.com" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="contactModel">Qiziqtirgan model (ixtiyoriy)</label>
+            <input type="text" id="contactModel" placeholder="Masalan: iPhone 17 Pro Max 256GB">
+          </div>
+          <div class="form-field">
+            <label for="contactMessage">Xabaringiz</label>
+            <textarea id="contactMessage" rows="4" placeholder="Savolingiz yoki buyurtma haqida yozing..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Xabarni yuborish</button>
+          <p class="form-status" id="contactStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand footer-logo">
+            <svg class="apple-logo" viewBox="0 0 170 170" fill="currentColor" aria-hidden="true">
+              <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.83-9.17-16.84-12.39-27.01-3.22-10.17-4.83-19.99-4.83-29.47 0-10.94 2.75-20.13 8.26-27.58 5.51-7.45 12.46-11.33 20.86-11.63 4.35 0 9.66 1.38 15.92 4.14 6.27 2.76 10.31 4.18 12.13 4.26 1.45 0 5.95-1.66 13.5-4.97 7.54-3.31 13.91-4.73 19.1-4.26 14.12 1.14 24.73 6.7 31.83 16.68-12.63 7.66-18.84 18.39-18.63 32.19.21 10.74 4.13 19.67 11.75 26.8 5.26 4.96 11.37 7.98 18.34 9.06-1.48 4.27-3.13 8.39-4.97 12.41zM119.22 31.01c0 8.39-3.07 16.22-9.21 23.48-7.41 8.65-16.37 13.64-26.1 12.87-.14-.98-.21-2.01-.21-3.1 0-8.05 3.49-16.67 9.73-23.72 3.1-3.56 7.05-6.52 11.83-8.88 4.78-2.36 9.31-3.66 13.59-3.91.24 1.11.37 2.19.37 3.26z"/>
+            </svg>
+            <span>iPhone Store</span>
+          </a>
+          <p>Original Apple iPhone smartfonlari uchun ishonchli va zamonaviy onlayn do‘kon.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bo‘limlar</h4>
+          <a href="#hero">Bosh sahifa</a>
+          <a href="#products">Barcha telefonlar</a>
+          <a href="#new-arrivals">Yangi modellar</a>
+          <a href="#bestsellers">Eng ko‘p sotilganlar</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ma’lumot</h4>
+          <a href="#about">Apple haqida</a>
+          <a href="#why-us">Afzalliklarimiz</a>
+          <a href="#testimonials">Mijozlar fikri</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Xizmatlar</h4>
+          <a href="#contact">Aloqa</a>
+          <button type="button" class="footer-action-link" id="footerCartLink">Savatchani ko‘rish</button>
+          <button type="button" class="footer-action-link" id="footerAuthLink">Ro‘yxatdan o‘tish</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 iPhone Store. Barcha huquqlar himoyalangan.</p>
+        <p class="footer-note">Apple va iPhone — Apple Inc. ro‘yxatdan o‘tgan savdo belgilaridir.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="productModal"></div>
+    <div class="modal-dialog modal-product">
+      <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Oynani yopish">&times;</button>
+      <div class="modal-product-grid" id="modalProductContent"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer-backdrop" id="cartBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="cartDrawerTitle">Savatcha</h2>
+        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Savatchani yopish">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cartItemsContainer"></div>
+
+      <div class="drawer-footer">
+        <div class="cart-summary-row">
+          <span>Yetkazib berish</span>
+          <span class="free-shipping">Bepul</span>
+        </div>
+        <div class="cart-summary-row total-row">
+          <span>Umumiy narx</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <button type="button" id="checkoutBtn" class="btn btn-primary btn-full">Buyurtmani tasdiqlash</button>
+        <button type="button" id="clearCartBtn" class="btn btn-ghost btn-full">Savatchani tozalash</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Registration & Login Modal -->
+  <div id="authModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="authModal"></div>
+    <div class="modal-dialog modal-auth">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Oynani yopish">&times;</button>
+
+      <div class="auth-header">
+        <div class="auth-apple-badge">
+          <svg class="apple-logo" viewBox="0 0 170 170" fill="currentColor" aria-hidden="true">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.83-9.17-16.84-12.39-27.01-3.22-10.17-4.83-19.99-4.83-29.47 0-10.94 2.75-20.13 8.26-27.58 5.51-7.45 12.46-11.33 20.86-11.63 4.35 0 9.66 1.38 15.92 4.14 6.27 2.76 10.31 4.18 12.13 4.26 1.45 0 5.95-1.66 13.5-4.97 7.54-3.31 13.91-4.73 19.1-4.26 14.12 1.14 24.73 6.7 31.83 16.68-12.63 7.66-18.84 18.39-18.63 32.19.21 10.74 4.13 19.67 11.75 26.8 5.26 4.96 11.37 7.98 18.34 9.06-1.48 4.27-3.13 8.39-4.97 12.41zM119.22 31.01c0 8.39-3.07 16.22-9.21 23.48-7.41 8.65-16.37 13.64-26.1 12.87-.14-.98-.21-2.01-.21-3.1 0-8.05 3.49-16.67 9.73-23.72 3.1-3.56 7.05-6.52 11.83-8.88 4.78-2.36 9.31-3.66 13.59-3.91.24 1.11.37 2.19.37 3.26z"/>
+          </svg>
+        </div>
+        <h2 id="authModalTitle">Ro‘yxatdan o‘tish</h2>
+        <p id="authModalSubtitle">iPhone Store shaxsiy hisobingizni yarating (Demo rejim)</p>
+      </div>
+
+      <!-- Alert Message -->
+      <div id="authAlert" class="auth-alert" hidden></div>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="regFirstName">Ism</label>
+            <input type="text" id="regFirstName" placeholder="Ali" required>
+            <small class="field-error" id="errFirstName"></small>
+          </div>
+          <div class="form-field">
+            <label for="regLastName">Familiya</label>
+            <input type="text" id="regLastName" placeholder="Valiyev" required>
+            <small class="field-error" id="errLastName"></small>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="ali@example.com" required>
+          <small class="field-error" id="errEmail"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="regPhone">Telefon raqami</label>
+          <input type="tel" id="regPhone" placeholder="+998 90 123 45 67" required>
+          <small class="field-error" id="errPhone"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="regPassword">Parol</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" placeholder="Kamida 6 ta belgi" required>
+            <button type="button" class="toggle-password" data-target="regPassword" aria-label="Parolni ko‘rsatish">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <small class="field-error" id="errPassword"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="regConfirmPassword">Parolni tasdiqlash</label>
+          <div class="password-wrap">
+            <input type="password" id="regConfirmPassword" placeholder="Parolni qayta kiriting" required>
+            <button type="button" class="toggle-password" data-target="regConfirmPassword" aria-label="Parolni ko‘rsatish">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <small class="field-error" id="errConfirmPassword"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Ro‘yxatdan o‘tish</button>
+
+        <p class="auth-switch">
+          Hisobingiz bormi?
+          <button type="button" id="switchToLoginBtn" class="btn-link">Kirish</button>
+        </p>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form" novalidate hidden>
+        <div class="form-field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="ali@example.com" required>
+          <small class="field-error" id="errLoginEmail"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="loginPassword">Parol</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" required>
+            <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Parolni ko‘rsatish">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <small class="field-error" id="errLoginPassword"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Kirish</button>
+
+        <p class="auth-switch">
+          Hisobingiz yo‘qmi?
+          <button type="button" id="switchToRegisterBtn" class="btn-link">Ro‘yxatdan o‘tish</button>
+        </p>
+      </form>
+
+      <!-- Signed-in Account View -->
+      <div id="accountView" class="account-view" hidden>
+        <div class="account-avatar" id="accountAvatar">AV</div>
+        <h3 id="accountFullName">Foydalanuvchi</h3>
+        <p id="accountEmail"></p>
+        <p id="accountPhone" class="account-phone"></p>
+        <span class="demo-pill">Demo hisob faol</span>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-full">Hisobdan chiqish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
